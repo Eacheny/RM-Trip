@@ -27,7 +27,15 @@ const router= createRouter({
       path:'/favor',
       component: () => import('@/views/favor/Favor.vue'),
       name:'Favor'
-    }
+    },
+    {
+      path: '/city',
+      component: () => import('@/views/city/City.vue'),
+      name: 'City',
+      // meta: {
+      //   hideTabBar: true
+      // }
+    },
 
   ],
     

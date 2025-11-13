@@ -1,8 +1,29 @@
 ﻿:root {
   --primary-color: #ff9854;
+  --line-color: #faf8f9;
+  /* 全局修改： search图标样式 */
+  /* common.css */
+  
+
+/*city的tabs  */
+  .van-tabs--line .van-tabs__wrap {
+    height: 30px;
+}
 }
 
 body {
   font-size: 14px;
   /* font-family: 'Courier New', Courier, monospace; */
+}
+
+.top-page {
+  position: relative;
+  height: 100vh;
+  z-index: 9;
+  background-color: #fff;
+  overflow-y: auto;
+}
+
+ .bottom-gray-line { 
+  border-bottom: 1px solid var(--line-color);
 }

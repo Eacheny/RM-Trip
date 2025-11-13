@@ -30,7 +30,7 @@
 import { ref, watch } from "vue";
 import NavBar from "@/components/nav-bar/index.vue";
 
-import { getOrderList } from "@/service";
+import { getOrderList } from "@/service/request";
 import OrderItem from "./cnps/order-item/index.vue";
 const currentOrder = ref();
 const orderTitles = ["全部订单", "近期订单", "待支付"];

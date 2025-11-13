@@ -56,7 +56,7 @@
 import NavBar from "@/components/nav-bar/index.vue";
 import SearchListItem from "@/components/search-list-item/index.vue";
 import { ref } from "vue";
-import { getFavorList, getHistoryList } from "@/service";
+import { getFavorList, getHistoryList } from "@/service/request";
 import { useRouter } from "vue-router";
 const router = useRouter();
 const titles = ["我的收藏", "浏览历史"];

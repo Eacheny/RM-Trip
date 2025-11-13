@@ -1,7 +1,9 @@
 <template>
   <div class="app">
-     <router-view/>
-     <tab-bar/>
+     <router-view/> 
+    <tab-bar/>
+     
+    
   </div>  
 </template>
   

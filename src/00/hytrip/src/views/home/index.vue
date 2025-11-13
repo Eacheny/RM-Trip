@@ -34,7 +34,7 @@ import {
   getHomeHotSuggests,
   getHomeCategories,
   getHomeHouselist,
-} from "@/service";
+} from "@/service/request";
 import useScroll from "@/hooks/useScroll";
 const router = useRouter();
 const hotSuggests = ref([]);

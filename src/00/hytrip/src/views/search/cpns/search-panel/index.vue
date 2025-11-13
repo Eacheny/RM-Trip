@@ -50,7 +50,7 @@
 <script setup>
 import { ref, watch } from "vue";
 import SearchCategory from "../search-category/index.vue";
-import { keywordsearchsuggest } from "@/service";
+import { keywordsearchsuggest } from "@/service/request";
 import SearchResultItem from "../search-result-item/index.vue";
 import { debounce } from "@/utils/common.js";
 import {

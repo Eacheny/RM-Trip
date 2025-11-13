@@ -15,7 +15,7 @@
   
   import { ref, computed } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
-  import { getDetailInfo } from '@/service'
+  import { getDetailInfo } from '@/service/request'
   import DetailSwipe from './cpns/detail-swipe.vue'
   import HouseInfo from './cpns/house-info.vue'
   import FacilityArea from './cpns/facility-area.vue'

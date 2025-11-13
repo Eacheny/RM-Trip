@@ -57,7 +57,7 @@ import TabSelect from "@/components/tab-select/index.vue";
 import SearchPanel from "./cpns/search-panel/index.vue";
 import SearchListItem from "@/components/search-list-item/index.vue";
 import { useRouter, useRoute } from "vue-router";
-import { getSearchHouse, getSearchConditions, getGuessulike } from "@/service";
+import { getSearchHouse, getSearchConditions, getGuessulike } from "@/service/request";
 
 const route = useRoute();
 const router = useRouter();
