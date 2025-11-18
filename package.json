@@ -3,11 +3,12 @@
     "dev": "vite"
   },
   "dependencies": {
+    "@vueuse/core": "^14.0.0",
     "axios": "^1.13.2",
     "dayjs": "^1.11.19",
     "normalize.css": "^8.0.1",
     "pinia": "^3.0.4",
-    "vant": "^3.0.1",
+    "vant": "^3.1.0",
     "vue-router": "^4.6.3"
   },
   "devDependencies": {

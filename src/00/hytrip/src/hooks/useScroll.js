@@ -1,4 +1,4 @@
-import { throttle } from "@/utils/common";
+ 
 import {
   ref,
   onMounted,
@@ -12,11 +12,11 @@ export default function useWinScroll() {
   const scrollHeight = ref(0);
   const clientHeight = ref(0);
 
-  const scrollFunc = throttle(function () {
+  const scrollFunc = function () {
     scrollTop.value = document.documentElement.scrollTop; // 距顶部
     scrollHeight.value = document.documentElement.scrollHeight; // 滚动条总高度
     clientHeight.value = document.documentElement.clientHeight; // 可视区高度
-  });
+  };
 
   // 监听页面的滚动
   onMounted(() => {

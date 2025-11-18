@@ -5,3 +5,19 @@ export function getHomeHotSuggests() {
     url: "/home/hotSuggests",
   })
 }
+
+export function getHomeCategories() {
+  return rmRequest.get({
+    url: "/home/categories",
+  })
+}
+
+
+export function getHomeHouselist(currentPage) {
+  return rmRequest.get({
+    url: "/home/houselist",
+    params: {
+      page: currentPage
+    }
+  })
+}

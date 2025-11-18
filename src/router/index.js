@@ -5,7 +5,7 @@ const router= createRouter({
   routes: [
     {
       path: '/',
-      name: 'Home',
+      component: () => import('@/views/home/Home.vue'),
     },
     {
       path: '/home',
@@ -36,7 +36,17 @@ const router= createRouter({
       //   hideTabBar: true
       // }
     },
-
+     {
+      path:'/search',
+      component: () => import('@/views/search/search.vue'),
+      meta: {
+        hideTabBar: true
+      }
+    },
+     {
+      path:'/detail/:id',
+      component: () => import('@/views/detail/detail.vue'), 
+    },
   ],
     
 })
