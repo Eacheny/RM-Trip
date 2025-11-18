@@ -16,6 +16,7 @@
       <detail-comment :comment="mainPart.dynamicModule.commentModule"/>
       <detail-notice :order-rules="mainPart.dynamicModule.rulesModule.orderRules"/>
       <detail-map :position="mainPart.dynamicModule.positionModule"/>
+      <detail-intro :price-intro=" mainPart.introductionModule"/>
     </div>
      
   </div>
@@ -32,6 +33,7 @@ import DetailLandlord from './cpns/detail_04-landlord.vue'
 import DetailComment from './cpns/detail_05-comment.vue'
 import DetailNotice from './cpns/detail_06-notice.vue'
 import DetailMap from './cpns/detail_07-map.vue';
+import DetailIntro from './cpns/detail_08-intro.vue';
 
 const route = useRoute()
 const router = useRouter()
