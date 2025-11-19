@@ -12,6 +12,9 @@ const router= createRouter({
       //使用懒加载
       component: () => import('@/views/home/Home.vue'),
       name: 'Home',
+      meta:{
+        keepAlive: true
+      }
     },
     {
       path: '/order',

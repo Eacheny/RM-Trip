@@ -3,6 +3,7 @@
     <TabControl
     v-if="showTabControl" 
     class="tabs"
+    ref="tabControlRef"
     :titles="names"
     @tabItemClick="tabClick"/>
     <!-- 导航栏 -->
@@ -34,7 +35,7 @@
 import TabControl from '@/components/tab-control/tab-control.vue'
 import { useRoute, useRouter } from 'vue-router';
 import { getDetailInfos } from '@/service';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import DetailSwipe from './cpns/detail_01-swipe.vue';
 import DetailInfos from './cpns/detail_02-infos.vue' 
 import DetailFacility from './cpns/detail_03-facility.vue';
@@ -93,6 +94,27 @@ const tabClick = (index) => {
   })
 }
 
+//页面滚动 匹配tab的index
+const tabControlRef = ref()
+watch(scrollTop, (newValue) =>{
+  // if(!tabControlRef.value) return
+  // 获取所有元素的offsetTop
+  const els = Object.values(sectionEls.value)
+  const values = els.map(el => el.offsetTop)  
+
+  //2.根据newValuew匹配索引
+  let index = values.length-1
+  for (let i=0; i<values.length; i++){
+    if(values[i] >= newValue){
+      index=i-1
+      break
+    }
+  }
+  // console.log(index)
+  // console.log(tabControlRef?.value)
+  tabControlRef?.value?.setCurrentIndex(index)
+})
+
 
 </script>
 
@@ -105,8 +127,7 @@ const tabClick = (index) => {
   z-index: 10;
 
 }
-
-
+ 
  .footer {
   display: flex;
   flex-direction: column;

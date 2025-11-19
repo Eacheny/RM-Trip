@@ -1,10 +1,12 @@
 ﻿
 <template>
-  <div class="home">
+  <div class="home" ref="homeRef">
     <home-nav-bar/> 
     <div class="banner">
       <img src="@/assets/img/home/banner.webp" alt="">
     </div>
+
+    
     <home-search-box />
     <home-categories />
 
@@ -15,6 +17,9 @@
   </div>
 </template>
 
+<script>
+  export default { name: "Home"}
+</script>
 <script setup>
 import searchBar from "@/components/search-bar/search-bar.vue";
 import useScroll from "@/hooks/useScroll";
@@ -23,7 +28,9 @@ import homeNavBar from "./cpns/home-nav-bar.vue";
 import homeSearchBox from "./cpns/home-search-box.vue";
 import homeCategories from "./cpns/home-categories.vue";
 import homeContent from "./cpns/home-content.vue"; 
-import { computed, watch } from "vue";
+import { computed, onActivated, onDeactivated, watch ,ref, nextTick} from "vue";
+
+
 
   //发送网络请求'
   const homeStore = useHomeStore()
@@ -34,7 +41,8 @@ import { computed, watch } from "vue";
  
   //监听window窗口的滚动
   //节流
-  const {isReachBottom, scrollTop} =  useScroll() 
+  const homeRef = ref()
+  const {isReachBottom, scrollTop} =  useScroll(homeRef) 
   watch(isReachBottom, (newValue)=>{
     if(newValue) {
       homeStore.fetchHouselistData().then(()=>{
@@ -48,7 +56,25 @@ import { computed, watch } from "vue";
     return scrollTop.value > 350
   })
 
-  
+// 离开时存储到 sessionStorage
+onDeactivated(() => {
+  const currentTop = scrollTop.value;
+  sessionStorage.setItem('homeScrollTop', currentTop.toString());
+  console.log('离开时存储：', currentTop);
+});
+
+// 返回时从 sessionStorage 读取
+onActivated(() => {
+  const savedTop = sessionStorage.getItem('homeScrollTop');
+  if (savedTop) {
+    nextTick(() => {
+      homeRef.value?.scrollTo({ top: Number(savedTop) });
+    });
+    console.log('返回时读取：', savedTop);
+  }
+});
+
+ 
 </script>
 
 <style lang="less" scoped>
@@ -57,8 +83,11 @@ import { computed, watch } from "vue";
       width: 100%;
     }
  }
- .home {
-  margin-bottom: 60px;
+ .home { 
+  height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding-bottom: 60px;
  }
 
  .search-bar { 
