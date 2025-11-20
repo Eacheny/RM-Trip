@@ -6,6 +6,9 @@ const router= createRouter({
     {
       path: '/',
       component: () => import('@/views/home/Home.vue'),
+      meta:{
+        keepAlive: true
+      }
     },
     {
       path: '/home',
@@ -24,7 +27,10 @@ const router= createRouter({
     {
       path: '/message',
       component: () => import('@/views/message/Message.vue'),
-      name: 'Message'
+      name: 'Message',
+      meta: {
+        hideTabBar: true
+      }
     },
     {
       path:'/favor',

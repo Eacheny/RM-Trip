@@ -30,6 +30,7 @@ export default function useScroll(elRef) {
   onMounted(() => {
   if (elRef ){
     el = elRef.value
+    // console.log(el)
   }
    el.addEventListener('scroll', scrollListenerHandler)
   })

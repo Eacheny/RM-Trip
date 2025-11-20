@@ -17,10 +17,10 @@
   </div>
 </template>
 
-<script>
-  export default { name: "Home"}
-</script>
-<script setup>
+
+ 
+ 
+<script setup name="Home" >
 import searchBar from "@/components/search-bar/search-bar.vue";
 import useScroll from "@/hooks/useScroll";
 import useHomeStore from "@/stores/modules/home";
@@ -29,14 +29,14 @@ import homeSearchBox from "./cpns/home-search-box.vue";
 import homeCategories from "./cpns/home-categories.vue";
 import homeContent from "./cpns/home-content.vue"; 
 import { computed, onActivated, onDeactivated, watch ,ref, nextTick} from "vue";
-
-
-
+ 
+ console.log("00000000000000000000000000000000000")
   //发送网络请求'
   const homeStore = useHomeStore()
   homeStore.fetchHotSuggestData()
   homeStore.fetchCategoryData() 
   homeStore.fetchHouselistData()
+ 
  
  
   //监听window窗口的滚动
@@ -56,22 +56,17 @@ import { computed, onActivated, onDeactivated, watch ,ref, nextTick} from "vue";
     return scrollTop.value > 350
   })
 
-// 离开时存储到 sessionStorage
-onDeactivated(() => {
-  const currentTop = scrollTop.value;
-  sessionStorage.setItem('homeScrollTop', currentTop.toString());
-  console.log('离开时存储：', currentTop);
+// 离开时存储 
+// 1. 创建一个 ref 来保存滚动位置
+const savedScrollTop = ref(0);
+onDeactivated(() => { 
+  console.log('离开时存储：', scrollTop.value);
 });
 
 // 返回时从 sessionStorage 读取
-onActivated(() => {
-  const savedTop = sessionStorage.getItem('homeScrollTop');
-  if (savedTop) {
-    nextTick(() => {
-      homeRef.value?.scrollTo({ top: Number(savedTop) });
-    });
-    console.log('返回时读取：', savedTop);
-  }
+onActivated(() => { 
+    homeRef.value?.scrollTo({ top: scrollTop.value });
+    console.log('返回时读取：', scrollTop.value); 
 });
 
  

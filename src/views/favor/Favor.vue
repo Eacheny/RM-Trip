@@ -10,7 +10,7 @@
 </script>
 
 <style lang="less" scoped>
-.item{
+.favor{
 font-size: 12px;
 }
 </style>
