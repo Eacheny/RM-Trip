@@ -18,24 +18,6 @@
   </div>
 </template>
 
-
-<!-- <template>
-  <div class="tab-bar">
-    <template v-for="(item, index) in tabbarData">
-      <div 
-      class="tab-bar-item" 
-      :class="{active: currentIndex == index}"
-      @click="itemClick(index , item)"
-      >
-        <img v-if="currentIndex !==index"   :src="getAssetURL(item.image)" >
-        <img v-else :src="getAssetURL(item.imageActive)">
-        <span class="text">{{ item.text }}</span>
-      </div>
-   </template>
-  </div>
-</template> -->
-
-
 <script setup>
 import tabbarData from '@/assets/data/tabbar';
 import  getAssetURL  from '@/utils/load_assets'; 
